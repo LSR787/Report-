@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EU Anti-Dumping Duty on Fused Alumina: Strategic Impact Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals with Teal Accent -->
+    <!-- Application Structure Plan: A single-page dashboard designed for strategic decision-making. It starts with the most critical takeaway (product scope), moves to an interactive data dashboard visualizing the report's key metrics and simulating the duty's cost impact, and concludes with a tabbed section answering specific strategic questions (impact on Mayerton, key markets, historical precedent). This structure prioritizes clarity and business relevance over the report's original linear format, guiding the user from understanding the core issue to analyzing its strategic implications for their business. -->
+    <!-- Visualization & Content Choices: 1. Import Trends (Report Info) -> Goal: Show change/comparison -> Viz: Combined Bar/Line Chart (Chart.js) -> Interaction: Hover tooltips -> Justification: Visually demonstrates the inverse trend of rising import volumes and falling prices that prompted the investigation. 2. Cost Impact (Synthesized Info) -> Goal: Compare/Inform -> Viz: Grouped Bar Chart (Chart.js) -> Interaction: Toggle button to apply/remove duty, dynamically updating the chart -> Justification: This is the core decision-making tool, directly quantifying and visualizing the user's primary competitive advantage. 3. Strategic Analysis (Report Info) -> Goal: Organize/Inform -> Viz: Tabbed HTML/CSS content sections -> Interaction: Click to switch tabs -> Justification: Organizes qualitative analysis into digestible, user-driven sections, preventing information overload. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f7f4;
+            color: #333;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 40vh;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .tab-button {
+            transition: all 0.3s ease;
+        }
+        .tab-button.active {
+            background-color: #0d9488;
+            color: #ffffff;
+            border-color: #0d9488;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-10">
+            <h1 class="text-3xl md:text-4xl font-bold text-teal-800 mb-2">EU Anti-Dumping Duty on Fused Alumina</h1>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto">A strategic impact analysis of Regulation (EU) 2025/1456 on Chinese imports.</p>
+        </header>
+
+        <main>
+            <section id="scope" class="mb-12">
+                <div class="bg-white rounded-lg p-6 card-shadow">
+                    <h2 class="text-2xl font-bold text-center text-teal-700 mb-6">Understanding the Duty's Scope</h2>
+                    <p class="text-center text-gray-600 mb-6 max-w-2xl mx-auto">The most critical detail of the regulation is the distinction between raw materials and finished goods. This separation creates a significant strategic opportunity for non-EU manufacturers of finished products.</p>
+                    <div class="grid md:grid-cols-2 gap-6 text-center">
+                        <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-lg">
+                            <span class="text-5xl">🚫</span>
+                            <h3 class="text-xl font-semibold text-red-800 mt-2">Duty Applies To:</h3>
+                            <p class="text-red-600 mt-1"><strong>Raw Fused Alumina</strong> from China</p>
+                            <p class="text-xs text-gray-500 mt-2">CN codes: 2818 10 11, 2818 10 19, etc.</p>
+                        </div>
+                        <div class="bg-green-50 border-l-4 border-green-500 p-6 rounded-lg">
+                             <span class="text-5xl">✅</span>
+                            <h3 class="text-xl font-semibold text-green-800 mt-2">Duty Does NOT Apply To:</h3>
+                            <p class="text-green-600 mt-1"><strong>Finished Products</strong> (e.g., Refractory Bricks, Castables)</p>
+                             <p class="text-xs text-gray-500 mt-2">Finished goods exported from China are exempt.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="dashboard" class="mb-12">
+                 <h2 class="text-2xl font-bold text-center text-teal-700 mb-6">Market Dynamics Dashboard</h2>
+                 <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">The investigation revealed a clear trend of increasing import volumes from China coupled with decreasing prices, which injured the EU industry and triggered the anti-dumping measures.</p>
+                <div class="grid md:grid-cols-3 gap-6 mb-8 text-center">
+                    <div class="bg-white p-6 rounded-lg card-shadow">
+                        <h3 class="text-lg font-semibold text-gray-700">Import Volume Change</h3>
+                        <p class="text-4xl font-bold text-teal-600 mt-2">+30%</p>
+                        <p class="text-sm text-gray-500">(2021 to 2024)</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg card-shadow">
+                        <h3 class="text-lg font-semibold text-gray-700">Average Price Change</h3>
+                        <p class="text-4xl font-bold text-teal-600 mt-2">-15.4%</p>
+                        <p class="text-sm text-gray-500">(€810/t to €685/t)</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg card-shadow">
+                        <h3 class="text-lg font-semibold text-gray-700">EU Price Undercutting</h3>
+                        <p class="text-4xl font-bold text-teal-600 mt-2">17-29%</p>
+                        <p class="text-sm text-gray-500">(Margin vs. EU Prices)</p>
+                    </div>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-lg card-shadow">
+                        <h3 class="text-xl font-bold text-center text-gray-800 mb-4">Chinese Import Trends to EU (2021-2024)</h3>
+                        <div class="chart-container">
+                            <canvas id="importTrendChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg card-shadow">
+                        <h3 class="text-xl font-bold text-center text-gray-800 mb-2">Cost Impact Simulator</h3>
+                        <p class="text-center text-sm text-gray-500 mb-4">See how the duty affects raw material costs.</p>
+                        <div class="text-center mb-4">
+                            <button id="dutyToggleButton" class="bg-teal-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-teal-700 transition-colors">
+                                Apply 23% EU Duty
+                            </button>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="costImpactChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="implications">
+                <h2 class="text-2xl font-bold text-center text-teal-700 mb-6">Strategic Implications</h2>
+                <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">This regulation reshapes the competitive landscape. Understanding the specific impacts on your business, key markets, and historical precedents is crucial for making an informed decision.</p>
+                <div class="bg-white rounded-lg p-6 card-shadow">
+                    <div class="border-b border-gray-200 mb-4">
+                        <nav class="flex flex-wrap -mb-px justify-center" aria-label="Tabs">
+                            <button class="tab-button active w-full sm:w-auto text-gray-600 hover:text-teal-600 border-b-2 font-medium px-4 py-3" data-tab="mayerton">Your Advantage (Mayerton)</button>
+                            <button class="tab-button w-full sm:w-auto text-gray-600 hover:text-teal-600 border-b-2 font-medium px-4 py-3" data-tab="markets">Market Impact</button>
+                            <button class="tab-button w-full sm:w-auto text-gray-600 hover:text-teal-600 border-b-2 font-medium px-4 py-3" data-tab="history">Historical Precedent</button>
+                        </nav>
+                    </div>
+
+                    <div id="mayertonContent" class="tab-content active p-4">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Your Strategic Position is Strong</h3>
+                        <p class="text-gray-600 mb-4">Your business structure (UK-based with a factory in China) allows you to bypass the negative effects of the duty and gain a significant competitive edge.</p>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <span class="text-green-500 mr-3 mt-1">✔</span>
+                                <div><strong class="text-gray-700">Cost Advantage:</strong> You continue to source raw fused alumina at lower, non-duty Chinese prices. Your EU-based competitors must pay the duty or find more expensive alternatives, raising their production costs.</div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-green-500 mr-3 mt-1">✔</span>
+                                <div><strong class="text-gray-700">Pricing Power:</strong> With lower costs, you can offer more competitive prices on finished refractory products in the EU, creating an opportunity to capture market share.</div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-green-500 mr-3 mt-1">✔</span>
+                                <div><strong class="text-gray-700">Supply Chain Stability:</strong> While competitors scramble to reconfigure their supply chains, yours remains stable, low-cost, and reliable.</div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div id="marketsContent" class="tab-content p-4">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Projected Impact on Key Markets</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-semibold text-gray-700">🇨🇳 China</h4>
+                                <p class="text-gray-600">Producers will lose a major export market and will be forced to divert supply to non-EU regions (like the UK), potentially lowering prices in those areas.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-700">🇹🇷 Turkey</h4>
+                                <p class="text-gray-600">As a key alternative supplier, Turkey can expect a surge in demand from the EU, likely leading to increased production and higher prices.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-700">🇬🇧 United Kingdom</h4>
+                                <p class="text-gray-600">The UK market may see an influx of competitively priced Chinese fused alumina that can no longer enter the EU, benefiting UK-based manufacturers.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="historyContent" class="tab-content p-4">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Predictable Market Reactions</h3>
+                        <p class="text-gray-600 mb-4">While specific case studies vary, the market reaction to anti-dumping duties on industrial raw materials follows a clear historical pattern:</p>
+                        <ol class="list-decimal list-inside space-y-2 text-gray-600">
+                            <li><strong>Trade Rerouting:</strong> EU buyers immediately seek alternative suppliers from non-duty countries to avoid higher costs.</li>
+                            <li><strong>Price Increases in Duty Zone:</strong> The price of the raw material inside the EU rises to reflect the duty and the cost of more expensive alternative sources.</li>
+                            <li><strong>Price Decreases Elsewhere:</strong> The country targeted by the duty (China) seeks new markets for its excess supply, which can depress prices in non-duty regions.</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="text-center mt-12 pt-6 border-t">
+            <p class="text-sm text-gray-500">Data sourced from EU Anti-Dumping Regulation (EU) 2025/1456. This dashboard is for strategic analysis purposes.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const reportData = {
+                years: ['2021', '2022', '2023', '2024'],
+                importVolume: [29500, 32000, 35500, 38200],
+                importPrice: [810, 780, 720, 685],
+                costData: {
+                    baseCost: 685,
+                    dutyRate: 0.23,
+                }
+            };
+
+            const dutyToggleButton = document.getElementById('dutyToggleButton');
+            let dutyApplied = false;
+
+            const ctxTrend = document.getElementById('importTrendChart').getContext('2d');
+            const importTrendChart = new Chart(ctxTrend, {
+                type: 'bar',
+                data: {
+                    labels: reportData.years,
+                    datasets: [{
+                        label: 'Import Volume (tonnes)',
+                        data: reportData.importVolume,
+                        backgroundColor: 'rgba(13, 148, 136, 0.6)',
+                        borderColor: 'rgba(13, 148, 136, 1)',
+                        borderWidth: 1,
+                        yAxisID: 'y',
+                    }, {
+                        label: 'Average Price (€/tonne)',
+                        data: reportData.importPrice,
+                        type: 'line',
+                        borderColor: 'rgba(217, 119, 6, 1)',
+                        backgroundColor: 'rgba(217, 119, 6, 0.2)',
+                        tension: 0.1,
+                        yAxisID: 'y1',
+                        fill: true,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            position: 'left',
+                            title: { display: true, text: 'Volume (tonnes)' }
+                        },
+                        y1: {
+                            beginAtZero: false,
+                            position: 'right',
+                            title: { display: true, text: 'Price (€/tonne)' },
+                            grid: { drawOnChartArea: false }
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false,
+                        }
+                    }
+                }
+            });
+
+            const ctxCost = document.getElementById('costImpactChart').getContext('2d');
+            const costImpactChart = new Chart(ctxCost, {
+                type: 'bar',
+                data: {
+                    labels: ['EU Competitor', 'Mayerton'],
+                    datasets: [{
+                        label: 'Raw Material Cost (€/tonne)',
+                        data: [reportData.costData.baseCost, reportData.costData.baseCost],
+                        backgroundColor: [
+                            'rgba(204, 204, 204, 0.6)',
+                            'rgba(13, 148, 136, 0.6)'
+                        ],
+                        borderColor: [
+                            'rgba(150, 150, 150, 1)',
+                            'rgba(13, 148, 136, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            title: { display: true, text: 'Cost per Tonne (€)' }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+
+            function updateCostChart() {
+                const baseCost = reportData.costData.baseCost;
+                const dutyCost = baseCost * (1 + reportData.costData.dutyRate);
+                
+                if (dutyApplied) {
+                    costImpactChart.data.datasets[0].data[0] = dutyCost;
+                    costImpactChart.data.datasets[0].backgroundColor[0] = 'rgba(239, 68, 68, 0.6)';
+                    costImpactChart.data.datasets[0].borderColor[0] = 'rgba(220, 38, 38, 1)';
+                    dutyToggleButton.textContent = 'Remove EU Duty';
+                    dutyToggleButton.classList.remove('bg-teal-600', 'hover:bg-teal-700');
+                    dutyToggleButton.classList.add('bg-red-600', 'hover:bg-red-700');
+                } else {
+                    costImpactChart.data.datasets[0].data[0] = baseCost;
+                    costImpactChart.data.datasets[0].backgroundColor[0] = 'rgba(204, 204, 204, 0.6)';
+                    costImpactChart.data.datasets[0].borderColor[0] = 'rgba(150, 150, 150, 1)';
+                    dutyToggleButton.textContent = `Apply ${reportData.costData.dutyRate * 100}% EU Duty`;
+                    dutyToggleButton.classList.remove('bg-red-600', 'hover:bg-red-700');
+                    dutyToggleButton.classList.add('bg-teal-600', 'hover:bg-teal-700');
+                }
+                costImpactChart.update();
+            }
+
+            dutyToggleButton.addEventListener('click', () => {
+                dutyApplied = !dutyApplied;
+                updateCostChart();
+            });
+
+            const tabs = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const target = tab.getAttribute('data-tab');
+
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.id === `${target}Content`) {
+                            content.classList.add('active');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
